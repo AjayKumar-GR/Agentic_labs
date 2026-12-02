@@ -7,13 +7,12 @@ log the UI polls, mirroring the live progress of the Streamlit version.
 from __future__ import annotations
 
 import os
-import threading
 import uuid
 from pathlib import Path
 
 from dotenv import load_dotenv
 
-from _common import Api, ApiError, FileResponse, enter_lab, require, safe_file, serve
+from _common import Api, ApiError, FileResponse, enter_lab, require, run_job, safe_file, serve
 
 LAB = enter_lab("Lab4_Job_Aid_Generator")
 load_dotenv(LAB / ".env")
@@ -173,8 +172,7 @@ def generate(body, _r):
         raise ApiError(f"Unknown document type '{doc_type}'.")
     job_id = uuid.uuid4().hex[:12]
     job = JOBS[job_id] = {"id": job_id, "running": True, "log": [], "result": None, "error": None}
-    threading.Thread(target=_run_job, args=(job, wf, doc_type, template, bool(body.get("use_ai", True))),
-                     daemon=True).start()
+    run_job(_run_job, job, wf, doc_type, template, bool(body.get("use_ai", True)))
     return job
 
 

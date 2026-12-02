@@ -21,6 +21,17 @@ APP = REPO / "agentic-labs-app"
 WRITABLE = Path(os.getenv("LABS_TMP", "/tmp/labs"))
 
 
+def use_python_wrapper() -> None:
+    """The labs start MCP servers as child processes with sys.executable. On Vercel the packages live in
+    paths that only this process knows about, so point sys.executable at a script that passes them on."""
+    wrapper = WRITABLE.parent / "labs-python.sh"
+    paths = os.pathsep.join(p for p in sys.path if p and os.path.isdir(p))
+    script = ["#!/bin/sh", f'export PYTHONPATH="${{PYTHONPATH:+$PYTHONPATH:}}{paths}"', f'exec "{sys.executable}" "$@"', ""]
+    wrapper.write_text(chr(10).join(script))
+    wrapper.chmod(0o755)
+    sys.executable = str(wrapper)
+
+
 def load(lab_id: str):
     lab = next(item for item in json.loads((APP / "labs.config.json").read_text(encoding="utf-8")) if item["id"] == lab_id)
     target = WRITABLE / lab["folder"]
@@ -28,7 +39,12 @@ def load(lab_id: str):
         WRITABLE.mkdir(parents=True, exist_ok=True)
         shutil.copytree(REPO / lab["folder"], target, ignore=shutil.ignore_patterns(".venv", "__pycache__", "tests", "*.db"))
     os.environ["LABS_ROOT"] = str(WRITABLE)
+    for key in ("ANTHROPIC_MODEL", "ANTHROPIC_API_KEY"):  # LAB1_ANTHROPIC_MODEL etc. override the shared setting
+        if os.getenv(f"{lab_id.upper()}_{key}"):
+            os.environ[key] = os.environ[f"{lab_id.upper()}_{key}"]
     sys.path.insert(0, str(APP / "services"))
+    if os.getenv("VERCEL"):
+        use_python_wrapper()
     service = importlib.import_module(f"{lab_id}_service")
     return PathRewrite(service.app)
 

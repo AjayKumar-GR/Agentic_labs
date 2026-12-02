@@ -12,7 +12,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-from _common import Api, ApiError, enter_lab, require, serve
+from _common import Api, ApiError, enter_lab, require, run_job, serve
 
 LAB = enter_lab("Lab3_Maintenance_Triage_Agent")
 load_dotenv(LAB / ".env")
@@ -78,7 +78,7 @@ def triage(_b, _r):
         if _job["running"]:
             raise ApiError("Triage is already running.", 409)
         _job.update(running=True, done=0, total=0, kind=None, message="Calling MCP get_work_order_queue ...")
-        threading.Thread(target=_run_triage, daemon=True).start()
+    run_job(_run_triage)
     return dict(_job)
 
 

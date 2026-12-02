@@ -14,6 +14,7 @@ import asyncio
 import json
 import os
 import sys
+import threading
 import traceback
 from dataclasses import asdict, is_dataclass
 from enum import Enum
@@ -129,6 +130,16 @@ class Api:
         return Starlette(routes=self.routes, lifespan=lifespan)
 
 
+def run_job(target, *args) -> None:
+    """Start a long job. Normally in a background thread that the page polls. On Vercel a function is
+    paused as soon as its response is sent, so there the job runs inside the request and the response
+    is sent when it has finished."""
+    if os.getenv("VERCEL"):
+        target(*args)
+    else:
+        threading.Thread(target=target, args=args, daemon=True).start()
+
+
 def require(body: dict, *keys: str) -> list:
     missing = [k for k in keys if body.get(k) in (None, "")]
     if missing:
@@ -151,5 +162,5 @@ def safe_file(folder: Path, name: str) -> Path:
     return target
 
 
-__all__ = ["Api", "ApiError", "FileResponse", "Response", "enter_lab", "require", "safe_file", "serve",
+__all__ = ["Api", "ApiError", "FileResponse", "Response", "enter_lab", "require", "run_job", "safe_file", "serve",
            "to_jsonable"]

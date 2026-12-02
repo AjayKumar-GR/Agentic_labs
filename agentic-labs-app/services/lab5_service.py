@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import threading
 
-from _common import Api, ApiError, enter_lab, require, serve
+from _common import Api, ApiError, enter_lab, require, run_job, serve
 
 LAB = enter_lab("lab5_MCP_builder")
 
@@ -114,7 +114,7 @@ def _start_job(fn) -> dict:
             raise ApiError("The agent is still working. Wait for it to finish.", 409)
         state["job"] = {"running": True, "steps": [], "ok": None, "note": ""}
         state["errors"] = {}
-        threading.Thread(target=_job_runner, args=(fn,), daemon=True).start()
+    run_job(_job_runner, fn)  # outside the lock, so status requests are not blocked while it runs
     return snapshot()
 
 
