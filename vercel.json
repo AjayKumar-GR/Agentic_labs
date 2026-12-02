@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "npm --prefix agentic-labs-app ci",
+  "buildCommand": "npm --prefix agentic-labs-app run build",
+  "outputDirectory": "agentic-labs-app/dist",
+  "functions": {
+    "api/lab*.py": {
+      "maxDuration": 300,
+      "includeFiles": "{agentic-labs-app/services/**,agentic-labs-app/labs.config.json,lab1_ShiftRrportAgent/**,Lab2_PermitStatusQueryAgent/**,Lab3_Maintenance_Triage_Agent/**,Lab4_Job_Aid_Generator/**,lab5_MCP_builder/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/:lab(lab[1-5])/:path*", "destination": "/api/:lab?__p=:path*" },
+    { "source": "/((?!api/).*)", "destination": "/index.html" }
+  ]
+}

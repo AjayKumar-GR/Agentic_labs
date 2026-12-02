@@ -37,3 +37,5 @@ lab5_MCP_builder/registry/mcp_registry.json
 .DS_Store
 Thumbs.db
 .claude/settings.local.json
+.vercel
+.env*

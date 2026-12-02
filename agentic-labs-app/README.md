@@ -85,6 +85,32 @@ npm run serve                # builds the web app on first run, then http://127.
 Set `HOST=0.0.0.0` to accept connections from other machines. With no `LABS_PYTHON`, each lab uses its
 own `.venv` if it has one, otherwise the Python that runs the server.
 
+### Vercel (front end and all five labs)
+
+The repository root is a ready Vercel project. `vercel.json` builds the React app, and each lab runs as
+its own Python serverless function (`api/lab1.py` … `api/lab5.py`, helper `api/_lab.py`; dependencies
+in the root `requirements.txt`). `/api/<lab>/<path>` is rewritten to the matching function.
+
+```powershell
+npx vercel login
+npx vercel deploy --prod --yes     # from the repository root
+```
+
+Then add your key in **Project → Settings → Environment Variables** (`ANTHROPIC_API_KEY`, optionally
+`ANTHROPIC_MODEL`, `LAB1_ANTHROPIC_MODEL` …) and redeploy. Pushes to the connected GitHub repo deploy
+automatically.
+
+What differs from the Docker deployment (serverless limits):
+- Each function starts from a **copy of its lab folder in `/tmp`**. Databases, reports and generated files
+  are **temporary**: they reset on a cold start and are not shared between function instances.
+- Lab 3 triage, Lab 4 generation and Lab 5 builds run as background threads that the page polls; they
+  work while the function stays warm but can be lost if Vercel recycles the instance. Requests are limited
+  to 300 s, bodies to about 4.5 MB.
+- Lab 5 cannot deploy generated MCP servers (no Docker on Vercel); the rest of its workflow runs.
+- There is no `APP_PASSWORD` option; use Vercel Deployment Protection to restrict access.
+
+Use the Docker deployment when you need persistent data or long background jobs.
+
 ### Settings
 
 Environment variables, or a `.env` file next to `agentic-labs-app` or in the repository root:

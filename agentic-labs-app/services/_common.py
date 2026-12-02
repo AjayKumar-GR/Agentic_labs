@@ -19,7 +19,7 @@ from dataclasses import asdict, is_dataclass
 from enum import Enum
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent.parent  # .../AgenticLabs
+ROOT = Path(os.getenv("LABS_ROOT") or Path(__file__).resolve().parent.parent.parent)  # .../AgenticLabs (LABS_ROOT: a writable copy, used on Vercel)
 
 
 def enter_lab(folder: str) -> Path:
