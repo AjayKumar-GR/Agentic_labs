@@ -6,7 +6,7 @@ import {
 } from "../components/ui.jsx";
 import ShiftReportView from "../components/ShiftReportView.jsx";
 
-const readText = (file) => file.text().then((t) => t.replace(/^ï»¿/, ""));
+const readText = (file) => file.text().then((t) => t.replace(/^﻿/, ""));
 const MAX_FILES = 20;
 
 /** Quick look at a CSV for the file list: data rows and the shifts it holds. The agent does the real check. */
@@ -148,7 +148,7 @@ export default function Lab1({ meta }) {
                       {f.sample && <span className="muted small"> (sample)</span>}
                     </td>
                     <td className="num">{f.rows}</td>
-                    <td className="wrap">{f.note ? <span className="warn-text">{f.note}</span> : f.shifts.join(", ") || "â€”"}</td>
+                    <td className="wrap">{f.note ? <span className="warn-text">{f.note}</span> : f.shifts.join(", ") || "—"}</td>
                     <td className="cell-action">
                       <button type="button" className="icon-btn" aria-label={`Remove ${f.name}`} onClick={() => removeFile(f.name)} disabled={busy}>
                         <X size={15} />
@@ -172,7 +172,7 @@ export default function Lab1({ meta }) {
             </span>
           )}
         </div>
-        {busy && <Spinner label="Claude is reading, checking and analysing the filesâ€¦" />}
+        {busy && <Spinner label="Claude is reading, checking and analysing the files…" />}
         {error && <Notice tone="error">{error}</Notice>}
         {fileErrors && (
           <Notice tone="error" title="The agent found problems in the files">
@@ -189,7 +189,7 @@ export default function Lab1({ meta }) {
       )}
       <Section title="Saved reports">
         {!history ? (
-          <Spinner label="Loadingâ€¦" />
+          <Spinner label="Loading…" />
         ) : history.length === 0 ? (
           <p className="muted">No reports yet. Generated reports are saved in the lab's reports folder.</p>
         ) : (

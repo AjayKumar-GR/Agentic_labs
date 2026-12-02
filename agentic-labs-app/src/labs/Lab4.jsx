@@ -47,7 +47,7 @@ function WorkflowPreview({ data }) {
       <ul className="checks">
         {data.checks.map((c, i) => (
           <li key={i} className={c.passed ? "pass" : "fail"}>
-            <span className="check-mark" aria-hidden>{c.passed ? "âœ“" : "!"}</span>
+            <span className="check-mark" aria-hidden>{c.passed ? "✓" : "!"}</span>
             <strong>{c.name}</strong> {c.detail}
           </li>
         ))}
@@ -170,10 +170,10 @@ export default function Lab4({ meta }) {
               onFile={(f) => { setUploadName(f.name); loadWorkflow(() => api.upload("lab4", "/workflow/upload", f)); }} />
           )}
           {wfMode === "url" && (
-            <UrlLoader placeholder="https://â€¦ (DOCX, PDF, TXT or a web page)" label="Load workflow"
+            <UrlLoader placeholder="https://… (DOCX, PDF, TXT or a web page)" label="Load workflow"
               onLoad={(url) => loadWorkflow(() => api.post("lab4", "/workflow/url", { url }))} />
           )}
-          {wfBusy && <Spinner label="Reading the workflowâ€¦" />}
+          {wfBusy && <Spinner label="Reading the workflow…" />}
           {wfError && <Notice tone="error">{wfError}</Notice>}
           {workflow && !wfBusy && (
             <Notice tone="ok">Read {workflow.workflow.source_name}: {workflow.workflow.steps.length} steps extracted.</Notice>
@@ -202,7 +202,7 @@ export default function Lab4({ meta }) {
               onFile={(f) => { setTplUploadName(f.name); loadTemplate(() => api.upload("lab4", "/templates/upload", f)); }} />
           )}
           {tplMode === "url" && (
-            <UrlLoader placeholder="https://â€¦ (.docx)" label="Load template"
+            <UrlLoader placeholder="https://… (.docx)" label="Load template"
               onLoad={(url) => loadTemplate(() => api.post("lab4", "/templates/url", { url }))} />
           )}
           {tplError && <Notice tone="error">{tplError}</Notice>}
@@ -250,7 +250,7 @@ export default function Lab4({ meta }) {
           {job && (job.running || job.log.length > 0) && (
             <ol className="live-log" aria-live="polite">
               {job.log.map((line, i) => <li key={i}>{line}</li>)}
-              {job.running && <li className="pending"><Spinner label="Workingâ€¦" /></li>}
+              {job.running && <li className="pending"><Spinner label="Working…" /></li>}
             </ol>
           )}
           {runError && <Notice tone="error">{runError}</Notice>}
@@ -287,7 +287,7 @@ export default function Lab4({ meta }) {
                 <ul className="checks">
                   {result.checks.map((c, i) => (
                     <li key={i} className={c.passed ? "pass" : "fail"}>
-                      <span className="check-mark" aria-hidden>{c.passed ? "âœ“" : "âœ•"}</span>
+                      <span className="check-mark" aria-hidden>{c.passed ? "✓" : "✕"}</span>
                       <strong>{c.name}</strong> {c.detail}
                     </li>
                   ))}

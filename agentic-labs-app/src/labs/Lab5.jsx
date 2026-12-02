@@ -34,13 +34,13 @@ function JobSteps({ job }) {
         <ol className="live-log">
           {job.steps.map((s, i) => (
             <li key={i} className={s.ok ? "ok" : "fail"}>
-              <strong>{s.ok ? "âœ“" : "âœ•"} {STEP_NAMES[s.name] || s.name}</strong> {s.message}
+              <strong>{s.ok ? "✓" : "✕"} {STEP_NAMES[s.name] || s.name}</strong> {s.message}
             </li>
           ))}
-          {job.running && <li className="pending"><Spinner label="Agent workingâ€¦" /></li>}
+          {job.running && <li className="pending"><Spinner label="Agent working…" /></li>}
         </ol>
       )}
-      {job.running && job.steps.length === 0 && <Spinner label="Agent workingâ€¦" />}
+      {job.running && job.steps.length === 0 && <Spinner label="Agent working…" />}
       {!job.running && job.note && <Notice tone={job.ok ? "info" : "error"}><Markdown>{job.note}</Markdown></Notice>}
     </div>
   );
@@ -56,7 +56,7 @@ function ConnectionForm({ status, onBuild, busy }) {
       setForm({ name: "my_store", db_type: "SQLite", host: "", ip: "", port: 0, database: status.sample_db,
                 username: "", password: "", replace: false });
   }, [status, form]);
-  if (!form) return <Spinner label="Loadingâ€¦" />;
+  if (!form) return <Spinner label="Loading…" />;
 
   const sqlite = form.db_type === "SQLite";
   const set = (k) => (e) => setForm((f) => ({ ...f, [k]: e.target.type === "checkbox" ? e.target.checked : e.target.value }));
@@ -192,7 +192,7 @@ export default function Lab5({ meta }) {
         </div>
       )}
       {error && <Notice tone="error" onClose={() => setError(null)}>{error}</Notice>}
-      {!st ? <Spinner label="Loading the builderâ€¦" /> : (
+      {!st ? <Spinner label="Loading the builder…" /> : (
         <>
           <Section title="Connection">
             {stage >= 2 ? (
@@ -223,7 +223,7 @@ export default function Lab5({ meta }) {
                 </StepCard>
                 <StepCard title="Deploy" done={stage >= 4} actionLabel="Validate and deploy" busy={busy === "deploy"}
                   onAction={stage === 3 && !jobRunning && (() => run("deploy", () => api.post("lab5", "/step/deploy", { prefer_docker: preferDocker })))}
-                  error={st.errors?.deploy && <Notice tone="error" title={st.errors.deploy.message}>{(st.errors.deploy.log || []).join(" Â· ")}</Notice>}>
+                  error={st.errors?.deploy && <Notice tone="error" title={st.errors.deploy.message}>{(st.errors.deploy.log || []).join(" · ")}</Notice>}>
                   <p>{st.deploy?.message}</p>
                   <p className="muted small">Mode: {st.deploy?.mode}</p>
                 </StepCard>

@@ -40,7 +40,7 @@ function Turn({ turn }) {
         <span className="msg-avatar" aria-hidden><Bot size={16} /></span>
         <div className="msg-content">
           {turn.pending ? (
-            <Spinner label="Writing and running SQLâ€¦" />
+            <Spinner label="Writing and running SQL…" />
           ) : turn.error ? (
             <Notice tone="error">{turn.error}</Notice>
           ) : (

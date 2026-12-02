@@ -60,12 +60,12 @@ export default function Home() {
                   <span className="tile-foot">
                     <span className="tile-figure">
                       {f === undefined ? (
-                        <span className="muted">Loadingâ€¦</span>
+                        <span className="muted">Loading…</span>
                       ) : f === null ? (
                         <span className="muted">Service offline</span>
                       ) : (
                         <>
-                          <strong>{f.value ?? "â€”"}</strong> {f.label}
+                          <strong>{f.value ?? "—"}</strong> {f.label}
                         </>
                       )}
                     </span>

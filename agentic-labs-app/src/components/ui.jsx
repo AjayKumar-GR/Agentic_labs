@@ -57,7 +57,7 @@ export function Chip({ tone = "neutral", children, title }) {
 
 /** Standard AI status tags for a lab header. */
 export function AiChips({ status, offlineLabel = "No API key" }) {
-  if (!status) return <Chip>Checking AI statusâ€¦</Chip>;
+  if (!status) return <Chip>Checking AI status…</Chip>;
   const key = status.api_key ?? status.llm;
   return (
     <>
@@ -98,7 +98,7 @@ export function Notice({ tone = "info", title, children, onClose }) {
       </div>
       {onClose && (
         <button className="notice-close" onClick={onClose} aria-label="Dismiss">
-          Ã—
+          ×
         </button>
       )}
     </div>
@@ -126,7 +126,7 @@ export function Spinner({ label }) {
 export function Metric({ label, value, tone, sub }) {
   return (
     <div className={`metric ${tone ? `metric-${tone}` : ""}`}>
-      <span className="metric-value">{value ?? "â€”"}</span>
+      <span className="metric-value">{value ?? "—"}</span>
       <span className="metric-label">{label}</span>
       {sub && <span className="metric-sub">{sub}</span>}
     </div>
@@ -183,7 +183,7 @@ export function DataTable({ columns, rows, empty = "No rows.", maxHeight, limit 
                   const cls = typeof v === "number" ? "num" : text && text.length > 40 ? "wrap" : undefined;
                   return (
                     <td key={c} className={cls}>
-                      {text === null ? <span className="muted">â€”</span> : text}
+                      {text === null ? <span className="muted">—</span> : text}
                     </td>
                   );
                 })}

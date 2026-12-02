@@ -11,9 +11,9 @@ const URGENCY = {
   Routine: { label: "Routine", cls: "u-routine" },
 };
 const urgencyOf = (o) => (o.safety_flag ? URGENCY["Safety Critical"] : URGENCY[o.urgency]) || { label: "Not triaged", cls: "u-none" };
-const fmt = (iso) => (iso ? new Date(iso).toLocaleString() : "â€”");
+const fmt = (iso) => (iso ? new Date(iso).toLocaleString() : "—");
 const short = (iso) =>
-  iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "â€”";
+  iso ? new Date(iso).toLocaleString(undefined, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "—";
 
 const FILTERS = {
   all: () => true,
@@ -317,7 +317,7 @@ export default function Lab3({ meta }) {
       )}
 
       {!data ? (
-        <Spinner label="Loading the work order queueâ€¦" />
+        <Spinner label="Loading the work order queue…" />
       ) : (
         <>
           <div className={`triage ${current ? "with-detail" : ""}`}>
