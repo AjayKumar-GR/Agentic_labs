@@ -8,6 +8,7 @@ LAB = enter_lab("Lab2_PermitStatusQueryAgent")
 from agent.permit_agent import (AgentError, MissingAPIKeyError, ask_permit_agent,  # noqa: E402
                                 load_settings)
 from core.query_executor import get_permit_count  # noqa: E402
+from database.seed import seed  # noqa: E402
 
 EXAMPLE_QUESTIONS = [
     "How many permits are in the database?",
@@ -50,7 +51,7 @@ def ask(body, _r):
     return {"answer": resp.answer, "queries": resp.queries}
 
 
-app = api.app()
+app = api.app(on_startup=seed)  # idempotent: creates the table and adds any missing sample permits
 
 if __name__ == "__main__":
     serve(app, 8102)

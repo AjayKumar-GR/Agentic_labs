@@ -13,3 +13,5 @@ Five AI agents for plant operations and county services, plus one combined web a
 
 Each lab keeps its own `.venv` and `.env` (with `ANTHROPIC_API_KEY` and `ANTHROPIC_MODEL`); these are not in the repository.
 Set each lab up with its own README, then run the combined app from `agentic-labs-app` (see its README): `npm install`, then `npm start`.
+
+To run everything as one deployable application (one port, sidebar to switch labs): `docker compose up -d --build`, then open http://localhost:8080. See "Deploy as one application" in `agentic-labs-app/README.md`.

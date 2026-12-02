@@ -9,7 +9,8 @@
     "services": "node scripts/start.mjs --services-only",
     "web": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "serve": "node scripts/serve.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.0",

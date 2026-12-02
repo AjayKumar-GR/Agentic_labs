@@ -1,0 +1,30 @@
+# docker compose up -d --build        -> http://localhost:8080
+services:
+  agentic-labs:
+    build: .
+    image: agentic-labs
+    ports:
+      - "${PORT:-8080}:8080"
+    env_file:
+      - path: .env        # optional; copy .env.example to .env and fill it in
+        required: false
+    environment:
+      PORT: "8080"
+    restart: unless-stopped
+    volumes:                # keep each lab's saved work across restarts and rebuilds
+      - lab1-reports:/app/lab1_ShiftRrportAgent/reports
+      - lab2-data:/app/Lab2_PermitStatusQueryAgent/data
+      - lab3-data:/app/Lab3_Maintenance_Triage_Agent/data
+      - lab4-output:/app/Lab4_Job_Aid_Generator/output
+      - lab5-data:/app/lab5_MCP_builder/data
+      - lab5-servers:/app/lab5_MCP_builder/generated_servers
+      - lab5-registry:/app/lab5_MCP_builder/registry
+
+volumes:
+  lab1-reports:
+  lab2-data:
+  lab3-data:
+  lab4-output:
+  lab5-data:
+  lab5-servers:
+  lab5-registry:

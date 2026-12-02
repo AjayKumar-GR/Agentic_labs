@@ -1,10 +1,8 @@
-import { isValidElement, useCallback, useEffect, useRef, useState } from "react";
+﻿import { isValidElement, useCallback, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { Link } from "react-router-dom";
-import {
-  AlertTriangle, CheckCircle2, ChevronDown, ChevronRight, Info, LayoutGrid, Loader2, Upload, XCircle,
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Info, Loader2, Upload, XCircle } from "lucide-react";
 import { api } from "../api.js";
 import { useHealthState } from "../health.js";
 import { LAB_META } from "../labs/meta.js";
@@ -26,88 +24,28 @@ export function Led({ state }) {
   return <span className={`led led-${label}`} title={`Service ${label}`} aria-label={`Service ${label}`} />;
 }
 
-/** Dropdown in the lab top bar for jumping straight to another lab. */
-function LabSwitcher({ current }) {
-  const health = useHealthState();
-  const [open, setOpen] = useState(false);
-  const ref = useRef(null);
-  useEffect(() => {
-    if (!open) return undefined;
-    const close = (e) => {
-      if (e.type === "keydown" ? e.key === "Escape" : !ref.current?.contains(e.target)) setOpen(false);
-    };
-    document.addEventListener("mousedown", close);
-    document.addEventListener("keydown", close);
-    return () => {
-      document.removeEventListener("mousedown", close);
-      document.removeEventListener("keydown", close);
-    };
-  }, [open]);
-  return (
-    <div className="switcher" ref={ref}>
-      <button type="button" className="switcher-btn" aria-expanded={open} aria-haspopup="menu" onClick={() => setOpen((o) => !o)}>
-        Switch lab <ChevronDown size={15} aria-hidden />
-      </button>
-      {open && (
-        <div className="switcher-menu" role="menu">
-          {LAB_META.map((l) => (
-            <Link key={l.id} to={l.path} role="menuitem" className={`switcher-item ${l.n === current ? "current" : ""}`}
-              onClick={() => setOpen(false)} aria-current={l.n === current ? "page" : undefined}>
-              <span className="switcher-num">{l.n}</span>
-              <span className="switcher-text">
-                <strong>{l.title}</strong>
-                <span>{l.pattern}</span>
-              </span>
-              <Led state={health[l.id]} />
-            </Link>
-          ))}
-        </div>
-      )}
-    </div>
-  );
-}
-
 /**
- * Lab page chrome: a slim top bar (brand, breadcrumb, service state, lab switcher)
- * and a page header with the title, description, status and the page's main actions.
+ * Header at the top of every lab page: title and description on the left; status tags and the
+ * page's main actions on the right. Navigation lives in the sidebar, so there is no top bar.
  */
 export function PageHeader({ lab, title, children, status, actions }) {
   const health = useHealthState();
   const meta = LAB_META.find((l) => l.n === lab);
-  const state = meta ? health[meta.id] : undefined;
+  const offline = meta && health[meta.id] === false;
   return (
-    <>
-      <header className="appbar">
-        <div className="appbar-inner">
-          <Brand />
-          <nav className="crumbs" aria-label="Breadcrumb">
-            <Link to="/"><LayoutGrid size={14} aria-hidden /> All labs</Link>
-            <ChevronRight size={14} aria-hidden className="crumb-sep" />
-            <span aria-current="page">Lab {lab}</span>
-          </nav>
-          <div className="appbar-end">
-            {status && <div className="appbar-status">{status}</div>}
-            <span className="svc">
-              <Led state={state} />
-              {state === undefined ? "Checking" : state ? "Service running" : "Service offline"}
-            </span>
-            <LabSwitcher current={lab} />
-          </div>
-        </div>
-      </header>
-      <div className="page-head">
-        <div className="page-head-main">
-          <h1>{title}</h1>
-          {children && (
-            <p className="page-head-desc" title={typeof children === "string" ? children : undefined}>{children}</p>
-          )}
-        </div>
-        {actions && <div className="page-head-actions">{actions}</div>}
+    <div className="page-head">
+      <div className="page-head-main">
+        <h1>{title}</h1>
+        {children && <p className="page-head-desc">{children}</p>}
       </div>
-    </>
+      <div className="page-head-side">
+        {offline && <Chip tone="warn" title="This lab's service is not answering">Service offline</Chip>}
+        {status}
+        {actions}
+      </div>
+    </div>
   );
 }
-
 export function Chip({ tone = "neutral", children, title }) {
   return (
     <span className={`chip chip-${tone}`} title={title}>
@@ -119,7 +57,7 @@ export function Chip({ tone = "neutral", children, title }) {
 
 /** Standard AI status tags for a lab header. */
 export function AiChips({ status, offlineLabel = "No API key" }) {
-  if (!status) return <Chip>Checking AI status…</Chip>;
+  if (!status) return <Chip>Checking AI statusâ€¦</Chip>;
   const key = status.api_key ?? status.llm;
   return (
     <>
@@ -160,7 +98,7 @@ export function Notice({ tone = "info", title, children, onClose }) {
       </div>
       {onClose && (
         <button className="notice-close" onClick={onClose} aria-label="Dismiss">
-          ×
+          Ã—
         </button>
       )}
     </div>
@@ -188,7 +126,7 @@ export function Spinner({ label }) {
 export function Metric({ label, value, tone, sub }) {
   return (
     <div className={`metric ${tone ? `metric-${tone}` : ""}`}>
-      <span className="metric-value">{value ?? "—"}</span>
+      <span className="metric-value">{value ?? "â€”"}</span>
       <span className="metric-label">{label}</span>
       {sub && <span className="metric-sub">{sub}</span>}
     </div>
@@ -245,7 +183,7 @@ export function DataTable({ columns, rows, empty = "No rows.", maxHeight, limit 
                   const cls = typeof v === "number" ? "num" : text && text.length > 40 ? "wrap" : undefined;
                   return (
                     <td key={c} className={cls}>
-                      {text === null ? <span className="muted">—</span> : text}
+                      {text === null ? <span className="muted">â€”</span> : text}
                     </td>
                   );
                 })}

@@ -1,9 +1,9 @@
-import { useEffect, useState } from "react";
+﻿import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import { api } from "../api.js";
 import { useHealthState } from "../health.js";
-import { Brand, Led } from "../components/ui.jsx";
+import { Led } from "../components/ui.jsx";
 import { LAB_META } from "./meta.js";
 
 // One live figure per lab, read from that lab's own service.
@@ -32,23 +32,8 @@ export default function Home() {
     });
   }, []);
 
-  const running = LAB_META.filter((l) => health[l.id]).length;
-  const checked = LAB_META.every((l) => health[l.id] !== undefined);
-
   return (
     <div className="home">
-      <header className="appbar">
-        <div className="appbar-inner">
-          <Brand />
-          <div className="appbar-end">
-            <span className="appbar-services">
-              <Led state={checked ? running === LAB_META.length : undefined} />
-              {checked ? `${running} of ${LAB_META.length} lab services running` : "Checking lab services…"}
-            </span>
-          </div>
-        </div>
-      </header>
-
       <div className="home-body">
         <div className="home-intro">
           <h1>Choose a lab</h1>
@@ -75,12 +60,12 @@ export default function Home() {
                   <span className="tile-foot">
                     <span className="tile-figure">
                       {f === undefined ? (
-                        <span className="muted">Loading…</span>
+                        <span className="muted">Loadingâ€¦</span>
                       ) : f === null ? (
                         <span className="muted">Service offline</span>
                       ) : (
                         <>
-                          <strong>{f.value ?? "—"}</strong> {f.label}
+                          <strong>{f.value ?? "â€”"}</strong> {f.label}
                         </>
                       )}
                     </span>

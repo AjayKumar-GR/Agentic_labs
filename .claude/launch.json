@@ -4,8 +4,23 @@
     {
       "name": "agentic-labs",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "agentic-labs-app", "start"],
+      "runtimeArgs": [
+        "--prefix",
+        "agentic-labs-app",
+        "start"
+      ],
       "port": 5173
+    },
+    {
+      "name": "agentic-labs-single-server",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "agentic-labs-app",
+        "run",
+        "serve"
+      ],
+      "port": 8080
     }
   ]
 }

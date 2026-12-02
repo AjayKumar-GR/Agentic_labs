@@ -23,6 +23,7 @@ dist/
 *.db-wal
 *.db-shm
 *.log
+*.err
 lab1_ShiftRrportAgent/reports/*.md
 Lab4_Job_Aid_Generator/output/*
 !Lab4_Job_Aid_Generator/output/.gitkeep
