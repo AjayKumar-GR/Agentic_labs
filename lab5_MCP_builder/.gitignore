@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.env
+data/secrets/
+data/*.db
+generated_servers/*
+!generated_servers/.gitkeep
+registry/mcp_registry.json
+.pytest_cache/

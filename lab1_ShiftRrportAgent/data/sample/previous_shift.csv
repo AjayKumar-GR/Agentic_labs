@@ -1,0 +1,5 @@
+shift_date,shift_name,line,machine,units_produced,downtime_minutes,defects
+2026-11-22,Shift A,Line 1,CNC-01,500,10,3
+2026-11-22,Shift A,Line 1,CNC-02,430,12,4
+2026-11-22,Shift A,Line 2,CNC-03,300,18,4
+2026-11-22,Shift A,Line 3,CNC-04,120,10,2

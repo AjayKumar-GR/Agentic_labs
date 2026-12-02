@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "agentic-labs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["--prefix", "agentic-labs-app", "start"],
+      "port": 5173
+    }
+  ]
+}

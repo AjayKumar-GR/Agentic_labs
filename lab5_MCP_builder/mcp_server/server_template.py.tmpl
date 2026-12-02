@@ -1,0 +1,120 @@
+"""Auto-generated read-only MCP server for data source: __SOURCE_NAME__
+
+Credentials are NEVER stored in this file. They are read from environment variables
+(MCP_DB_*) supplied at deploy time. Only single SELECT statements are allowed.
+"""
+import json
+import os
+import sys
+import time
+
+from mcp.server.fastmcp import FastMCP
+from sqlalchemy import create_engine, event, inspect, text
+from sqlalchemy.engine import URL
+
+__GUARD__
+
+SOURCE_NAME = "__SOURCE_NAME__"
+MAX_ROWS = int(os.getenv("MCP_MAX_ROWS", "__MAX_ROWS__"))
+QUERY_TIMEOUT = float(os.getenv("MCP_QUERY_TIMEOUT", "__TIMEOUT__"))
+
+mcp = FastMCP("mcp-__SLUG__")
+_engine = None
+_deadline = [None]
+
+
+def _get_engine():
+    """Create (once) a READ-ONLY engine from environment variables."""
+    global _engine
+    if _engine is not None:
+        return _engine
+    dialect = os.environ["MCP_DB_DIALECT"]
+    if dialect == "sqlite":
+        path = os.environ["MCP_DB_PATH"].replace("\\", "/")
+        eng = create_engine(f"sqlite:///file:{path}?mode=ro&uri=true")
+
+        @event.listens_for(eng, "connect")
+        def _on_connect(dbapi_conn, _record):
+            dbapi_conn.execute("PRAGMA query_only = ON")
+
+            def _progress():
+                d = _deadline[0]
+                return 1 if d is not None and time.monotonic() > d else 0
+
+            dbapi_conn.set_progress_handler(_progress, 10000)
+    else:
+        url = URL.create(
+            "postgresql+psycopg2",
+            username=os.environ["MCP_DB_USER"],
+            password=os.environ["MCP_DB_PASSWORD"],
+            host=os.environ["MCP_DB_HOST"],
+            port=int(os.environ.get("MCP_DB_PORT", "5432")),
+            database=os.environ["MCP_DB_NAME"],
+        )
+        # No startup "options": connection poolers reject them. Apply per transaction.
+        eng = create_engine(url, connect_args={"connect_timeout": 10}).execution_options(
+            postgresql_readonly=True)
+
+        @event.listens_for(eng, "begin")
+        def _on_begin(conn):
+            conn.exec_driver_sql("SET LOCAL statement_timeout = %d" % int(QUERY_TIMEOUT * 1000))
+    _engine = eng
+    return eng
+
+
+def _run(sql, max_rows=None):
+    """Execute SQL on the read-only connection (no guard here; DB itself is read-only)."""
+    limit = min(int(max_rows or MAX_ROWS), MAX_ROWS)
+    _deadline[0] = time.monotonic() + QUERY_TIMEOUT
+    try:
+        with _get_engine().connect() as conn:
+            result = conn.execute(text(sql))
+            if not result.returns_rows:
+                return {"columns": [], "rows": [], "row_count": 0, "truncated": False}
+            cols = list(result.keys())
+            rows = result.fetchmany(limit + 1)
+            truncated = len(rows) > limit
+            rows = [[_jsonable(v) for v in r] for r in rows[:limit]]
+            return {"columns": cols, "rows": rows, "row_count": len(rows), "truncated": truncated}
+    finally:
+        _deadline[0] = None
+
+
+def _jsonable(v):
+    if v is None or isinstance(v, (int, float, str, bool)):
+        return v
+    return str(v)
+
+
+@mcp.tool()
+def list_tables() -> str:
+    """List all tables in the connected database (read-only)."""
+    with _get_engine().connect() as conn:
+        return json.dumps(sorted(inspect(conn).get_table_names()))
+
+
+@mcp.tool()
+def describe_table(table_name: str) -> str:
+    """Describe the columns of one table (name, type, nullable)."""
+    with _get_engine().connect() as conn:
+        insp = inspect(conn)
+        if table_name not in insp.get_table_names():
+            raise ValueError("Unknown table: %s" % table_name)
+        cols = [{"name": c["name"], "type": str(c["type"]), "nullable": c["nullable"]}
+                for c in insp.get_columns(table_name)]
+    return json.dumps(cols)
+
+
+@mcp.tool()
+def run_select_query(sql: str, max_rows: int = 50) -> str:
+    """Run ONE read-only SELECT query. Writes, DDL and multiple statements are refused."""
+    try:
+        cleaned = validate_select(sql, os.environ.get("MCP_DB_DIALECT", ""))
+    except UnsafeQueryError as exc:
+        raise ValueError("Query refused (read-only server): %s" % exc)
+    return json.dumps(_run(cleaned, max_rows))
+
+
+if __name__ == "__main__":
+    print("Starting read-only MCP server for %s" % SOURCE_NAME, file=sys.stderr)
+    mcp.run(transport="stdio")

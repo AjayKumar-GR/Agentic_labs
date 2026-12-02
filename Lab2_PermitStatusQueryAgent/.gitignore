@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.streamlit/secrets.toml
+# Generated database - recreate with: python -m database.seed
+data/*.db
+data/*.db-journal
+*.log

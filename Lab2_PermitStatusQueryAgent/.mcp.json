@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "permit-database": {
+      "command": ".venv\\Scripts\\python.exe",
+      "args": ["-m", "mcp_server.permit_server"]
+    }
+  }
+}

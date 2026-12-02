@@ -1,0 +1,38 @@
+﻿# Secrets: never commit these
+.env
+.env.*
+!.env.example
+**/data/secrets/
+*.pem
+*.key
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+
+# Local databases and generated output (recreated by the labs)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.log
+lab1_ShiftRrportAgent/reports/*.md
+Lab4_Job_Aid_Generator/output/*
+!Lab4_Job_Aid_Generator/output/.gitkeep
+lab5_MCP_builder/generated_servers/*
+!lab5_MCP_builder/generated_servers/.gitkeep
+lab5_MCP_builder/registry/mcp_registry.json
+
+# Editor, OS and tool-local files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json

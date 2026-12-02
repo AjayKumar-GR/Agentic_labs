@@ -1,0 +1,67 @@
+Online Vehicle Registration Renewal - Tested Workflow
+Version: Test Cycle 3 (FICTIONAL SAMPLE - State Department of Motor Services)
+
+Purpose:
+Help a customer at the service counter renew a vehicle registration using the online renewal system.
+
+Audience:
+Counter staff at Service Centers
+
+Prerequisites:
+- You are logged in to the Counter Services Portal.
+- The customer has the renewal notice or the license plate number.
+- The customer has a credit or debit card for payment.
+
+Step 1: Open the Online Renewal application.
+Screen: The Counter Services Portal home page shows a tile named "Vehicle Renewal".
+Note: Use only the Chrome or Edge browser.
+
+Step 2: Select "Start Renewal", then choose "Assisted Renewal".
+Screen: Two buttons appear: "Self Service" and "Assisted Renewal".
+Warning: Do not choose "Self Service". The session times out after 2 minutes.
+
+Step 3: Enter the customer's license plate number and the last 4 digits of the VIN.
+Required input: License plate number; last 4 digits of the VIN.
+Note: Plate numbers contain no spaces.
+
+Step 4: Review the vehicle details shown on the screen with the customer.
+Screen: A summary panel lists make, model, year and plate number.
+Decision: If the details do not match the customer's vehicle, select "Cancel" and send the customer to the Title and Records desk.
+
+Step 5: Check the eligibility status.
+Screen: A green banner reads "Eligible" or a red banner reads "Not Eligible" with a reason code.
+Decision: If the banner is red, write down the reason code and do not continue the renewal.
+Warning: Never override a "Not Eligible" status.
+
+Step 6: Confirm the customer's mailing address.
+Required input: Confirm the address on screen or type the corrected address.
+Note: The registration sticker is mailed to this address.
+
+Step 7: Select the registration period.
+Screen: Radio buttons show "1 Year" and "2 Years".
+Decision: Ask the customer which period they want.
+
+Step 8: Review the fee summary with the customer.
+Screen: A fee table lists each charge and a total.
+Note: Read the fees from the screen. Do not quote fees from memory.
+
+Step 9: Take the customer's payment.
+Required input: Card number, expiration date and security code entered by the customer on the card reader.
+Warning: Do not write down or store the card number.
+
+Step 10: Select "Submit Renewal" and confirm.
+Screen: A confirmation page shows a confirmation number.
+
+Step 11: Print the receipt and the temporary registration and give both to the customer.
+Note: Tell the customer the sticker arrives by mail.
+
+Step 12: Select "End Session" to close the renewal.
+Warning: Always select "End Session" so the customer's data is cleared from the screen.
+
+Troubleshooting:
+- Page does not load: Refresh the page once. If it still does not load, tell your supervisor.
+- Plate number not found: Check each character with the customer and enter it again.
+- Payment declined: Ask the customer for a different payment method.
+
+Tips:
+- Keep the renewal notice in view while entering the plate number.

@@ -1,0 +1,11 @@
+Replace a Lost Registration Sticker - Tested Workflow (FICTIONAL SAMPLE)
+
+1. Open the Counter Services Portal and select the "Sticker Replacement" tile.
+2. Search for the customer's record using the license plate number.
+   Note: Plate numbers contain no spaces.
+3) Ask the customer to show photo identification.
+   Warning: Do not continue without photo identification.
+4. Confirm the mailing address on file.
+   Decision: If the address is out of date, update it before continuing.
+5. Select "Order Replacement Sticker" and confirm the fee shown on screen.
+6. Give the customer the confirmation number printed on the receipt.
